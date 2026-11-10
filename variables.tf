@@ -67,3 +67,15 @@ variable "created_by" {
   type        = string
   default     = "terraform"
 }
+
+variable "os_disk_size_gb" {
+  description = "OS disk size in GB — 30GB is minimum viable (FinOps: no overprovisioning)"
+  type        = number
+  default     = 30
+}
+
+variable "tags" {
+  description = "Resource tags for cost attribution and lifecycle management"
+  type        = map(string)
+  default     = {}
+}
