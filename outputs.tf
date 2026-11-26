@@ -48,3 +48,8 @@ output "aks_identity_principal_id" {
   description = "Principal ID of AKS managed identity"
   value       = azurerm_kubernetes_cluster.main.identity[0].principal_id
 }
+
+output "aks_oidc_issuer_url" {
+  description = "OIDC issuer URL for workload identity federation"
+  value       = azurerm_kubernetes_cluster.main.oidc_issuer_url
+}
