@@ -79,3 +79,15 @@ variable "tags" {
   type        = map(string)
   default     = {}
 }
+
+variable "oidc_issuer_enabled" {
+  description = "Enable OIDC issuer for workload identity federation"
+  type        = bool
+  default     = true
+}
+
+variable "workload_identity_enabled" {
+  description = "Enable workload identity on AKS cluster"
+  type        = bool
+  default     = true
+}
