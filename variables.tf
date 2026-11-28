@@ -91,3 +91,9 @@ variable "workload_identity_enabled" {
   type        = bool
   default     = true
 }
+
+variable "network_policy" {
+  description = "Network policy provider for AKS — calico or azure. Null = no enforcement."
+  type        = string
+  default     = null
+}

@@ -26,6 +26,7 @@ resource "azurerm_kubernetes_cluster" "main" {
 
   network_profile {
     network_plugin = "azure"
+    network_policy = var.network_policy
     service_cidr   = "10.1.0.0/16"
     dns_service_ip = "10.1.0.10"
   }
@@ -33,7 +34,6 @@ resource "azurerm_kubernetes_cluster" "main" {
   tags = local.default_tags
 }
 
-# Grant AKS pull access to ACR — no admin credentials needed
 resource "azurerm_role_assignment" "aks_acr_pull" {
   principal_id                     = azurerm_kubernetes_cluster.main.kubelet_identity[0].object_id
   role_definition_name             = "AcrPull"
